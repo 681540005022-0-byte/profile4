@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าโปรไฟล์นักศึกษา</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        .section-anchor::before {
+            content: "";
+            display: block;
+            height: 64px; /* Offset for fixed header */
+            margin-top: -64px;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .modal {
+            display: none;
+        }
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <!-- Modal for messages -->
+    <div id="message-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full shadow-lg text-center transform transition-all scale-95 duration-300 ease-out">
+            <h3 class="text-xl font-bold mb-4">แจ้งเตือน</h3>
+            <p id="modal-text" class="text-gray-700">ข้อความแจ้งเตือน</p>
+            <button onclick="closeModal()" class="mt-6 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none transition-colors">
+                ปิด
+            </button>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row min-h-screen p-4 md:p-8">
+
+        <!-- Sidebar Navigation -->
+        <aside class="md:w-1/4 mb-6 md:mb-0 md:mr-8 sticky top-4 self-start">
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <div class="flex flex-col items-center text-center mb-6">
+                    <img src="img/pop1.jpg" alt="รูปโปรไฟล์" class="w-24 h-24 rounded-full border-4 border-gray-200 mb-4">
+                    <h1 class="text-2xl font-bold text-gray-800">นางสาว ณัฐทิตา รัตนเดช</h1>
+                    <p class="text-md text-gray-600">นักศึกษาวิศวกรรมศาสตร์</p>
+                    <p class="text-sm text-gray-500">ปีที่ 1</p>
+                    <button id="edit-profile-btn" class="mt-4 px-4 py-2 text-sm bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors">แก้ไขโปรไฟล์</button>
+                </div>
+                <nav>
+                    <ul class="space-y-2">
+                        <li><a href="#profile-section" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">ข้อมูลโปรไฟล์</a></li>
+                        <li><a href="#education-section" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">การศึกษา</a></li>
+                        <li><a href="#skills-section" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">ทักษะ</a></li>
+                        <li><a href="#experience-section" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">ประสบการณ์</a></li>
+                        <li><a href="#projects-section" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">โปรเจกต์/ผลงาน</a></li>
+                        <li><a href="#contact-section" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">ติดต่อ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="w-full md:w-3/4">
+            <!-- Profile Section -->
+            <section id="profile-section" class="bg-white p-8 rounded-2xl shadow-lg mb-6 section-anchor">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">ข้อมูลโปรไฟล์</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">ชื่อ-นามสกุล</p>
+                        <p class="text-gray-800 font-semibold">นางสาว ณัฐทิตา  รัตนเดช</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">ตำแหน่ง/สาขาวิชา</p>
+                        <p class="text-gray-800 font-semibold">นักศึกษาวิศวกรรมคอมพิวเตอร์</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">มหาวิทยาลัย</p>
+                        <p class="text-gray-800 font-semibold">มหาวิทยาลัยกาฬสินธุ์</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">ปีการศึกษา</p>
+                        <p class="text-gray-800 font-semibold">ปีที่ 1 (กำลังศึกษา)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education-section" class="bg-white p-8 rounded-2xl shadow-lg mb-6 section-anchor">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">การศึกษา</h2>
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-bold text-gray-800">ปริญญาตรี - วิศวกรรมคอมพิวเตอร์</h3>
+                        <p class="text-gray-600">มหาวิทยาลัยกาฬสินธุ์, 2565 - ปัจจุบัน</p>
+                        <p class="text-gray-500 mt-2">เกรดเฉลี่ย: 3.85</p>
+                        <p class="text-gray-500">วิชาที่น่าสนใจ: โครงสร้างข้อมูลและอัลกอริทึม, ปัญญาประดิษฐ์</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-bold text-gray-800">มัธยมศึกษาตอนปลาย - วิทยาศาสตร์-คณิตศาสตร์</h3>
+                        <p class="text-gray-600">โรงเรียนกาฬสินธุ์พิทยาสรรพ์, 2562 - 2564</p>
+                        <p class="text-gray-500 mt-2">เกรดเฉลี่ย: 3.21</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills-section" class="bg-white p-8 rounded-2xl shadow-lg mb-6 section-anchor">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">ทักษะ</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <h3 class="text-lg font-semibold mb-2">ภาษาโปรแกรม</h3>
+                        <ul class="text-gray-700">
+                            <li>- Python</li>
+                            <li>- JavaScript</li>
+                            <li>- Java</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <h3 class="text-lg font-semibold mb-2">เฟรมเวิร์ก/เทคโนโลยี</h3>
+                        <ul class="text-gray-700">
+                            <li>- React, Angular</li>
+                            <li>- Node.js</li>
+                            <li>- SQL, MongoDB</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <h3 class="text-lg font-semibold mb-2">ทักษะอื่นๆ</h3>
+                        <ul class="text-gray-700">
+                            <li>- การจัดการโปรเจกต์</li>
+                            <li>- การสื่อสาร</li>
+                            <li>- การทำงานเป็นทีม</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience-section" class="bg-white p-8 rounded-2xl shadow-lg mb-6 section-anchor">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">ประสบการณ์</h2>
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-bold text-gray-800">ฝึกงาน - นักพัฒนาซอฟต์แวร์ฝึกหัด</h3>
+                        <p class="text-gray-600">บริษัท เทคโลจิ จำกัด | มิ.ย. 2567 - ส.ค. 2567</p>
+                        <p class="text-gray-500 mt-2">รับผิดชอบการพัฒนาฟีเจอร์ใหม่สำหรับแอปพลิเคชันจัดการข้อมูลลูกค้า</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-bold text-gray-800">กิจกรรมนักศึกษา - หัวหน้าฝ่ายโปรเจกต์</h3>
+                        <p class="text-gray-600">ชมรม Coding Club | ก.ย. 2566 - ปัจจุบัน</p>
+                        <p class="text-gray-500 mt-2">ดูแลและประสานงานโครงการพัฒนาเว็บไซต์สำหรับจัดกิจกรรมของชมรม</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects-section" class="bg-white p-8 rounded-2xl shadow-lg mb-6 section-anchor">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">โปรเจกต์ / ผลงาน</h2>
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-bold text-gray-800">ระบบจัดการห้องสมุดออนไลน์</h3>
+                        <p class="text-gray-600">พัฒนาด้วย Python และ Django</p>
+                        <p class="text-gray-500 mt-2">โปรเจกต์กลุ่มในวิชา Software Engineering</p>
+                        <a href="#" class="text-blue-600 hover:underline">ดูรายละเอียดโปรเจกต์</a>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h3 class="text-xl font-bold text-gray-800">เกมแพลตฟอร์ม 2 มิติ</h3>
+                        <p class="text-gray-600">พัฒนาด้วย JavaScript และ HTML Canvas</p>
+                        <p class="text-gray-500 mt-2">โปรเจกต์ส่วนตัวเพื่อฝึกฝนทักษะ</p>
+                        <a href="#" class="text-blue-600 hover:underline">ดูรายละเอียดโปรเจกต์</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact-section" class="bg-white p-8 rounded-2xl shadow-lg mb-6 section-anchor">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">ติดต่อ</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">อีเมล</p>
+                        <a href="mailto:somkid.y@email.com" class="text-blue-600 hover:underline">somkid.y@email.com</a>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">LinkedIn</p>
+                        <a href="https://www.linkedin.com/in/somkid-y" target="_blank" class="text-blue-600 hover:underline">linkedin.com/in/somkid-y</a>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 mb-1 font-medium">GitHub</p>
+                        <a href="https://github.com/somkid-y" target="_blank" class="text-blue-600 hover:underline">github.com/somkid-y</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto text-center px-4">
+            <p class="text-sm">© 2025 หน้าโปรไฟล์สมคิด. สงวนลิขสิทธิ์</p>
+            <div class="mt-2 space-x-4 text-xs text-gray-400">
+                <a href="#" class="hover:underline">นโยบายความเป็นส่วนตัว</a>
+                <a href="#" class="hover:underline">ข้อกำหนดการใช้งาน</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.target.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 30, // Adjust offset
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            document.getElementById('edit-profile-btn').addEventListener('click', () => {
+                showModal('ฟังก์ชันการแก้ไขโปรไฟล์จะถูกเพิ่มในอนาคต!');
+            });
+        });
+
+        function showModal(text) {
+            const modal = document.getElementById('message-modal');
+            document.getElementById('modal-text').innerText = text;
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('message-modal');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
